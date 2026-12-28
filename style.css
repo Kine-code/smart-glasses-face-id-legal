@@ -56,6 +56,13 @@ a.primary {
 a.primary.big { padding: 14px 22px; font-size: 1.1rem; }
 .download { margin: 24px 0 8px; }
 .note { color: var(--muted); font-size: 0.95rem; }
+.warn {
+  padding: 10px 12px;
+  border-left: 4px solid #f59e0b;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.12);
+}
+h3 { font-size: 1rem; margin: 16px 0 4px; }
 ol li { margin: 10px 0; }
 code.hash {
   display: block;
