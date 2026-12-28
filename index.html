@@ -3,40 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EAUT GlassID</title>
-  <meta name="description" content="EAUT GlassID – ứng dụng di động ghi nhớ và nhận diện khuôn mặt người quen cho kính thông minh.">
+  <title>EAUT GlassID – Nhận diện người quen</title>
+  <meta name="description" content="EAUT GlassID – ứng dụng ghi nhớ và nhận diện khuôn mặt người quen cho điện thoại và kính thông minh. AI chạy ngay trên máy, riêng tư theo từng tài khoản.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:title" content="EAUT GlassID – Nhận diện người quen">
+  <meta property="og:description" content="Nhớ mặt người quen chỉ trong một cái nhìn – bằng điện thoại hoặc kính thông minh.">
+  <meta property="og:image" content="assets/icon-192.png">
+  <link rel="icon" href="assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="" width="32" height="32">EAUT GlassID</a>
+      <nav class="nav-links">
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#cach-hoat-dong">Cách hoạt động</a>
+        <a href="privacy.html">Bảo mật</a>
+        <a class="btn btn-primary btn-sm" href="tai-app.html">Tải app</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <header>
-      <h1>EAUT GlassID</h1>
-      <p class="lead">Ứng dụng di động giúp bạn ghi nhớ và nhận diện khuôn mặt những người mình đã gặp, dùng với điện thoại hoặc kính thông minh ESP32.</p>
-    </header>
+    <!-- HERO -->
+    <section class="hero glow">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill"><span class="dot"></span>Phiên bản 1.1.0 · Android</span>
+          <h1>Nhớ mặt người quen,<br><span class="gradient-text">chỉ trong một cái nhìn.</span></h1>
+          <p class="lead">EAUT GlassID nhận diện khuôn mặt những người bạn đã gặp và nhắc tên ngay trên màn hình – bằng điện thoại hoặc kính thông minh ESP32. AI chạy trực tiếp trên máy, nhanh và riêng tư.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="tai-app.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Tải cho Android
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#tinh-nang">Khám phá tính năng</a>
+          </div>
+          <div class="hero-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Miễn phí</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Không quảng cáo</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Đăng nhập bằng Google</span>
+          </div>
+        </div>
 
-    <section>
-      <h2>Ứng dụng làm gì</h2>
-      <ul>
-        <li><strong>Chụp và nhận diện:</strong> chụp ảnh bằng điện thoại hoặc kính thông minh, ứng dụng phát hiện khuôn mặt và gợi ý tên người bạn đã lưu.</li>
-        <li><strong>Danh bạ nhân vật:</strong> gắn tên, ghi chú và xem lịch sử những lần gặp cho từng người.</li>
-        <li><strong>AI trên máy:</strong> có thể nhận diện trực tiếp trên điện thoại, không cần mạng.</li>
-        <li><strong>Riêng tư theo tài khoản:</strong> mỗi tài khoản chỉ thấy dữ liệu của chính mình.</li>
-      </ul>
+        <!-- Illustration: phone recognizing a face -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 540 580" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#16324a"/>
+                <stop offset="0.55" stop-color="#0d1b2a"/>
+                <stop offset="1" stop-color="#08111b"/>
+              </linearGradient>
+              <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3a3a44"/>
+                <stop offset="1" stop-color="#17171c"/>
+              </linearGradient>
+              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7c95ad"/>
+                <stop offset="1" stop-color="#4a6178"/>
+              </linearGradient>
+              <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2b3f55"/>
+                <stop offset="1" stop-color="#14212f"/>
+              </linearGradient>
+              <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="halo" cx="0.5" cy="0.4" r="0.6">
+                <stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="screenClip"><rect x="148" y="36" width="244" height="508" rx="34"/></clipPath>
+            </defs>
+
+            <ellipse cx="270" cy="300" rx="250" ry="250" fill="url(#halo)"/>
+
+            <!-- phone -->
+            <rect x="136" y="24" width="268" height="532" rx="46" fill="url(#frame)"/>
+            <rect x="148" y="36" width="244" height="508" rx="34" fill="url(#screen)"/>
+            <g clip-path="url(#screenClip)">
+              <!-- background bokeh -->
+              <circle cx="190" cy="120" r="40" fill="#38bdf8" opacity="0.07"/>
+              <circle cx="360" cy="190" r="56" fill="#818cf8" opacity="0.08"/>
+              <!-- person -->
+              <path d="M150 544c6-86 60-130 120-130s114 44 120 130z" fill="url(#shirt)"/>
+              <rect x="247" y="360" width="46" height="52" rx="18" fill="url(#skin)"/>
+              <ellipse cx="270" cy="282" rx="62" ry="76" fill="url(#skin)"/>
+              <path d="M208 270c-2-58 30-86 64-86 36 0 66 26 62 80-10-26-30-38-62-38s-52 14-64 44z" fill="#1c2733"/>
+              <!-- face mesh dots -->
+              <g fill="#bae6fd" class="pulse">
+                <circle cx="247" cy="280" r="2.6"/><circle cx="293" cy="280" r="2.6"/>
+                <circle cx="270" cy="304" r="2.6"/><circle cx="254" cy="326" r="2.4"/><circle cx="286" cy="326" r="2.4"/>
+              </g>
+              <g stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1" fill="none" class="pulse">
+                <path d="M247 280 270 304 293 280M270 304l-16 22h32z"/>
+              </g>
+              <!-- scan box corners -->
+              <g stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none">
+                <path d="M196 226v-22h24"/><path d="M320 204h24v22"/>
+                <path d="M196 340v22h24"/><path d="M344 340v22h-24"/>
+              </g>
+              <rect class="scan-line" x="200" y="206" width="140" height="6" rx="3" fill="url(#beam)"/>
+              <!-- name chip -->
+              <g>
+                <rect x="178" y="378" width="184" height="54" rx="16" fill="#0a0a0b" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.55"/>
+                <circle cx="204" cy="405" r="12" fill="#4ade80"/>
+                <path d="m198 405 4 4 8-8" stroke="#052e12" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="224" y="400" fill="#f4f4f5" font-size="15" font-weight="700" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Mr. Kiên</text>
+                <text x="224" y="419" fill="#93c5fd" font-size="11.5" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Người quen · khớp 98%</text>
+              </g>
+              <!-- top HUD -->
+              <rect x="196" y="62" width="148" height="30" rx="15" fill="#0a0a0b" fill-opacity="0.7" stroke="#4ade80" stroke-opacity="0.5"/>
+              <circle cx="214" cy="77" r="5" fill="#4ade80" class="pulse"/>
+              <text x="226" y="82" fill="#dcfce7" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Live AI: Bật</text>
+              <!-- shutter -->
+              <circle cx="270" cy="498" r="26" fill="none" stroke="#f4f4f5" stroke-opacity="0.9" stroke-width="4"/>
+              <circle cx="270" cy="498" r="19" fill="#f4f4f5"/>
+            </g>
+            <rect x="238" y="44" width="64" height="8" rx="4" fill="#0a0a0b"/>
+
+            <!-- floating card: on-device AI -->
+            <g class="float">
+              <rect x="372" y="128" width="160" height="66" rx="16" fill="#151518" stroke="#34343c"/>
+              <rect x="388" y="144" width="34" height="34" rx="10" fill="#818cf8" fill-opacity="0.15" stroke="#818cf8" stroke-opacity="0.4"/>
+              <path d="M398 154h14v14h-14zM402 150v4M408 150v4M402 168v4M408 168v4M394 158h4M394 164h4M412 158h4M412 164h4" stroke="#a5b4fc" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <text x="432" y="157" fill="#f4f4f5" font-size="13" font-weight="700" font-family="Be Vietnam Pro, Segoe UI, sans-serif">AI trên máy</text>
+              <text x="432" y="176" fill="#8b8b95" font-size="11.5" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Chạy cả khi offline</text>
+            </g>
+
+            <!-- floating card: smart glasses -->
+            <g class="float-2">
+              <rect x="6" y="392" width="168" height="66" rx="16" fill="#151518" stroke="#34343c"/>
+              <rect x="22" y="408" width="34" height="34" rx="10" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.4"/>
+              <g stroke="#7dd3fc" stroke-width="1.9" fill="none" stroke-linecap="round">
+                <circle cx="32" cy="427" r="5.5"/><circle cx="46" cy="427" r="5.5"/><path d="M37.5 426h3M26.5 425l-2-4M51.5 425l2-4"/>
+              </g>
+              <text x="66" y="421" fill="#f4f4f5" font-size="13" font-weight="700" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Kính ESP32</text>
+              <text x="66" y="440" fill="#4ade80" font-size="11.5" font-family="Be Vietnam Pro, Segoe UI, sans-serif">● Đã kết nối</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top:56px">
+        <div class="stats">
+          <div class="stat"><b>GPU</b><span>máy chủ xử lý ảnh trong vài mili-giây</span></div>
+          <div class="stat"><b>Offline</b><span>AI chạy ngay trên điện thoại</span></div>
+          <div class="stat"><b>1–3×</b><span>zoom chụp người ở xa</span></div>
+          <div class="stat"><b>0 đ</b><span>miễn phí, không quảng cáo</span></div>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Đăng nhập</h2>
-      <p>Bạn có thể đăng nhập bằng email và mật khẩu do quản trị viên cấp, hoặc bằng tài khoản Google. Khi đăng nhập bằng Google, ứng dụng chỉ nhận tên, địa chỉ email và ảnh đại diện để tạo hoặc liên kết tài khoản của bạn.</p>
+    <!-- FEATURES -->
+    <section id="tinh-nang">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tính năng</span>
+          <h2 class="title">Mọi thứ để bạn không bao giờ quên một cái tên</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M7 17c1.2-2 3-3 5-3s3.8 1 5 3"/></svg></div>
+            <h3>Nhận diện tức thì</h3>
+            <p>Hướng camera hoặc bật Live AI – khung khuôn mặt và tên người quen hiện ngay trên màn hình.</p>
+          </article>
+          <article class="card">
+            <div class="icon violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><rect x="9" y="9" width="6" height="6"/></svg></div>
+            <h3>AI ngay trên máy</h3>
+            <p>Chế độ "Trên máy" nhận diện không cần mạng; chế độ "Tự động" nhờ máy chủ GPU xác nhận ca khó.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M10 12.5c1.2-.8 2.8-.8 4 0M3 12 1.5 8M21 12l1.5-4"/></svg></div>
+            <h3>Kính thông minh</h3>
+            <p>Kết nối kính ESP32 qua Bluetooth/Wi-Fi để chụp và nhận diện mà không cần cầm điện thoại.</p>
+          </article>
+          <article class="card">
+            <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></div>
+            <h3>Danh bạ nhân vật</h3>
+            <p>Gắn tên, vai trò, ghi chú cho từng người và xem lại lịch sử những lần gặp.</p>
+          </article>
+          <article class="card">
+            <div class="icon violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></div>
+            <h3>Zoom 1–3×</h3>
+            <p>Phóng to để chụp và nhận diện người đứng xa, trên mọi điện thoại Android.</p>
+          </article>
+          <article class="card">
+            <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
+            <h3>Khóa sinh trắc học</h3>
+            <p>Bảo vệ kho ảnh khuôn mặt trên máy bằng vân tay hoặc nhận diện khuôn mặt của điện thoại.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <nav class="links">
-      <a class="primary" href="tai-app.html">Tải ứng dụng cho Android</a>
-      <a href="privacy.html">Chính sách bảo mật</a>
-    </nav>
+    <!-- HOW IT WORKS -->
+    <section id="cach-hoat-dong">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cách hoạt động</span>
+          <h2 class="title">Ba bước, rồi để AI nhớ giúp bạn</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><h3>Đăng nhập</h3><p>Dùng tài khoản Google hoặc tài khoản do quản trị viên cấp. Dữ liệu cũ đi theo tài khoản.</p></div>
+          <div class="step"><h3>Chụp &amp; gắn tên</h3><p>Chụp ảnh người bạn gặp, chọn khuôn mặt và đặt tên – ứng dụng ghi nhớ đặc trưng khuôn mặt.</p></div>
+          <div class="step"><h3>Gặp lại là nhận ra</h3><p>Lần sau chỉ cần hướng camera hoặc đeo kính, tên người quen hiện ngay lập tức.</p></div>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      <p>Liên hệ: <a href="mailto:kiendc@eaut.edu.vn">kiendc@eaut.edu.vn</a></p>
-    </footer>
+    <!-- PRIVACY -->
+    <section>
+      <div class="container">
+        <div class="band">
+          <div>
+            <span class="eyebrow">Quyền riêng tư</span>
+            <h2 class="title">Dữ liệu của bạn là của bạn</h2>
+            <p class="lead" style="margin-top:12px">Ảnh và dữ liệu khuôn mặt chỉ dùng để nhận diện cho chính tài khoản của bạn – không quảng cáo, không bán, không chia sẻ.</p>
+            <a class="btn btn-ghost" href="privacy.html" style="margin-top:10px">Đọc chính sách bảo mật</a>
+          </div>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.35"/><path d="m8 12 3 3 5-6"/></svg>Mỗi tài khoản chỉ thấy dữ liệu của chính mình.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.35"/><path d="m8 12 3 3 5-6"/></svg>Đăng nhập Google chỉ lấy tên, email và ảnh đại diện.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.35"/><path d="m8 12 3 3 5-6"/></svg>Xóa tài khoản và toàn bộ dữ liệu ngay trong ứng dụng.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.35"/><path d="m8 12 3 3 5-6"/></svg>Hãy xin phép trước khi lưu khuôn mặt và tên của người khác.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding-top:0">
+      <div class="container">
+        <div class="cta">
+          <h2>Sẵn sàng thử EAUT GlassID?</h2>
+          <p>Tải bản mới nhất cho Android – cài đặt trong chưa đầy một phút.</p>
+          <a class="btn btn-primary btn-lg" href="tai-app.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Tải cho Android
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site">
+    <div class="container">
+      <span>© 2026 EAUT GlassID · Phát triển tại Trường Đại học Công nghệ Đông Á</span>
+      <span class="foot-links">
+        <a href="tai-app.html">Tải app</a>
+        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="privacy.html#xoa-tai-khoan">Xóa tài khoản</a>
+        <a href="mailto:kiendc@eaut.edu.vn">Liên hệ</a>
+      </span>
+    </div>
+  </footer>
 </body>
 </html>
