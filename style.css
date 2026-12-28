@@ -43,6 +43,27 @@ code { font-size: 0.9em; }
   border-radius: 8px;
   text-decoration: none;
 }
+.links a + a { margin-left: 8px; }
+a.primary {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--link);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.primary.big { padding: 14px 22px; font-size: 1.1rem; }
+.download { margin: 24px 0 8px; }
+.note { color: var(--muted); font-size: 0.95rem; }
+ol li { margin: 10px 0; }
+code.hash {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
 footer {
   margin-top: 40px;
   padding-top: 16px;
