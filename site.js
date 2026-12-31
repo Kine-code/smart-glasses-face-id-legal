@@ -28,6 +28,21 @@
   var list = document.getElementById("release-list");
   if (!list) return;
 
+  /* Nội dung viết sẵn trong HTML cho từng bản – dùng khi mô tả Release cũ không có dòng "- ". */
+  var staticNotes = {};
+  var staticItems = list.children;
+  for (var s = 0; s < staticItems.length; s++) {
+    var h = staticItems[s].querySelector("h3");
+    if (!h) continue;
+    var ver = (h.firstChild && h.firstChild.textContent ? h.firstChild.textContent : "").trim();
+    var texts = [];
+    var lis = staticItems[s].querySelectorAll("ul li");
+    for (var t = 0; t < lis.length; t++) texts.push(lis[t].textContent.trim());
+    var para = staticItems[s].querySelector("p");
+    if (texts.length === 0 && para) texts.push(para.textContent.trim());
+    if (ver && texts.length > 0) staticNotes[ver] = texts;
+  }
+
   /** Lấy các dòng gạch đầu dòng trong mô tả Release (bỏ dòng SHA, cảnh báo, tiêu đề). */
   function releaseNotes(body) {
     var lines = String(body || "").split(/\r?\n/);
@@ -59,7 +74,9 @@
         }
         li.appendChild(h3);
 
+        var version = String(rel.tag_name || "").replace(/^v/i, "");
         var notes = releaseNotes(rel.body);
+        if (notes.length === 0 && staticNotes[version]) notes = staticNotes[version];
         if (notes.length > 0) {
           var ul = document.createElement("ul");
           notes.forEach(function (n) {
