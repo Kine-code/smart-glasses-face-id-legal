@@ -1,0 +1,9 @@
+{
+  "latest": "1.2.0",
+  "minSupported": "1.0.0",
+  "notes": [
+    "Ứng dụng tự thông báo khi có phiên bản mới",
+    "Bấm \"Cập nhật\" để tải và cài đè, không mất dữ liệu"
+  ],
+  "url": "https://github.com/Kine-code/smart-glasses-face-id-legal/releases/latest/download/EAUT-GlassID.apk"
+}
