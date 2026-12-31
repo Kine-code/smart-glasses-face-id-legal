@@ -1,0 +1,96 @@
+# Tự cập nhật version.json mỗi khi phát hành (Publish) một Release mới.
+#
+# Bạn chỉ cần tạo Release:
+#   - Tag: v1.2.1 (số phiên bản phải KHỚP "version" trong app.config.ts)
+#   - Đính kèm file EAUT-GlassID.apk
+#   - Mô tả: các dòng bắt đầu bằng "- " sẽ thành mục "Có gì mới" trong app và trên trang web
+#   - (Tùy chọn) thêm dòng "minSupported: 1.2.0" để BẮT BUỘC các bản thấp hơn phải cập nhật
+#
+# Action sẽ tải APK, tính SHA-256 / dung lượng, ghi version.json rồi đẩy lên main;
+# GitHub Pages tự đăng lại trang (khoảng 1–10 phút).
+name: Đồng bộ version.json khi phát hành
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: release-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Ghi version.json từ Release mới nhất
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          rel="$(gh api "repos/$REPO/releases/latest")"
+          tag="$(jq -r '.tag_name' <<<"$rel")"
+          version="${tag#v}"
+          version="${version#V}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag '$tag' không đúng dạng vX.Y.Z"; exit 1
+          fi
+
+          asset_url="$(jq -r '.assets[] | select(.name=="EAUT-GlassID.apk") | .browser_download_url' <<<"$rel")"
+          if [ -z "$asset_url" ]; then
+            echo "::error::Release $tag chưa có file EAUT-GlassID.apk"; exit 1
+          fi
+
+          curl -fsSL -o /tmp/app.apk "$asset_url"
+          sha="$(sha256sum /tmp/app.apk | cut -d' ' -f1)"
+          size_mb="$(awk -v b="$(stat -c%s /tmp/app.apk)" 'BEGIN{printf "%.1f", b/1048576}')"
+
+          body="$(jq -r '.body // ""' <<<"$rel")"
+          notes="$(printf '%s\n' "$body" | tr -d '\r' \
+            | sed -n 's/^[[:space:]]*[-*][[:space:]]\{1,\}\(.*\)$/\1/p' \
+            | jq -R . | jq -s 'map(select(length>0)) | .[:10]')"
+
+          # minSupported: lấy từ mô tả Release nếu có, nếu không giữ giá trị cũ.
+          min_new="$(printf '%s\n' "$body" | tr -d '\r' \
+            | sed -n 's/^[[:space:]]*minSupported:[[:space:]]*v\{0,1\}\([0-9][0-9.]*\).*$/\1/p' | head -n1)"
+          min_old="$(jq -r '.minSupported // "1.0.0"' version.json 2>/dev/null || echo "1.0.0")"
+          min="${min_new:-$min_old}"
+
+          jq -n \
+            --arg latest "$version" \
+            --arg min "$min" \
+            --argjson notes "$notes" \
+            --arg url "https://github.com/$REPO/releases/latest/download/EAUT-GlassID.apk" \
+            --arg sha "$sha" \
+            --argjson size "$size_mb" \
+            '{latest:$latest, minSupported:$min, notes:$notes, url:$url, sha256:$sha, sizeMB:$size}' \
+            > version.json
+
+          cat version.json
+
+      - name: Đẩy lên main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- version.json; then
+            echo "version.json không đổi"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git commit -m "Tu dong cap nhat version.json ($(jq -r .latest version.json))"
+          git push origin HEAD:main
+          # Yêu cầu GitHub Pages đăng lại trang ngay (bỏ qua nếu không cần).
+          gh api -X POST "repos/$REPO/pages/builds" >/dev/null 2>&1 || true

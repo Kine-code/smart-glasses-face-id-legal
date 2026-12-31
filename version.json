@@ -5,5 +5,7 @@
     "Ứng dụng tự thông báo khi có phiên bản mới",
     "Bấm \"Cập nhật\" để tải và cài đè, không mất dữ liệu"
   ],
-  "url": "https://github.com/Kine-code/smart-glasses-face-id-legal/releases/latest/download/EAUT-GlassID.apk"
+  "url": "https://github.com/Kine-code/smart-glasses-face-id-legal/releases/latest/download/EAUT-GlassID.apk",
+  "sha256": "7e7af0dab6a082f76c0d2da674f02d00858784ea3f8083c749dda6c1bd57e9a2",
+  "sizeMB": 93.9
 }
