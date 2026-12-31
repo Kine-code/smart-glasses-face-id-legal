@@ -66,14 +66,17 @@ jobs:
           min_old="$(jq -r '.minSupported // "1.0.0"' version.json 2>/dev/null || echo "1.0.0")"
           min="${min_new:-$min_old}"
 
+          # Giữ nguyên các khối khác (play / appstore) do bạn tự sửa khi lên cửa hàng.
+          old="$(jq -c . version.json 2>/dev/null || echo '{}')"
           jq -n \
+            --argjson old "$old" \
             --arg latest "$version" \
             --arg min "$min" \
             --argjson notes "$notes" \
             --arg url "https://github.com/$REPO/releases/latest/download/EAUT-GlassID.apk" \
             --arg sha "$sha" \
             --argjson size "$size_mb" \
-            '{latest:$latest, minSupported:$min, notes:$notes, url:$url, sha256:$sha, sizeMB:$size}' \
+            '$old + {latest:$latest, minSupported:$min, notes:$notes, url:$url, sha256:$sha, sizeMB:$size}' \
             > version.json
 
           cat version.json
